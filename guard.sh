@@ -47,9 +47,21 @@ while true; do
       if [ "$DRY" = "1" ]; then
         :
       elif [ "$REF" = "0" ]; then
-        rmmod "$m" 2>/dev/null && echo "$(date) rmmod $m ok (ref=0)" >> "$LOG"
+        ERR=$(rmmod "$m" 2>&1)
+        if [ -z "$ERR" ]; then
+          echo "$(date) rmmod $m ok (ref=0)" >> "$LOG"
+        else
+          echo "$(date) rmmod $m 失败 (ref=0): $ERR" >> "$LOG"
+        fi
       elif [ "$FORCE" = "1" ]; then
-        rmmod -f "$m" 2>/dev/null && echo "$(date) rmmod -f $m ok (ref=$REF)" >> "$LOG"
+        ERR=$(rmmod -f "$m" 2>&1)
+        if [ -z "$ERR" ]; then
+          echo "$(date) rmmod -f $m ok (ref=$REF)" >> "$LOG"
+        else
+          echo "$(date) rmmod -f $m 失败 (ref=$REF): $ERR" >> "$LOG"
+        fi
+      else
+        echo "$(date) $m 被系统占用 ref=$REF，跳过（把 force 改成 1 可强卸）" >> "$LOG"
       fi
     done
   fi
