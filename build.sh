@@ -3,7 +3,7 @@ set -e
 cd "$(dirname "$0")"
 python3 - <<'PY'
 import zipfile, os, stat
-out = "../ace-ko-blocker-v1.2.zip"
+out = "../ace-ko-blocker-v1.0.zip"
 keep = ["module.prop", "customize.sh", "post-fs-data.sh", "service.sh", "guard.sh",
         "apply_now.sh", "modules.list", "force", "dryrun", "uninstall.sh", "README.md"]
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:

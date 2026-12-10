@@ -1,15 +1,19 @@
 # 每行一个内核模块名（不带 .ko）。留空 / 只留注释 = 模块不干任何事。
 #
-# 怎么确认名字：
+# 下面这行是 ACE 的内核驱动，从设备的 /proc/inte_ko、/proc/inte_status、
+# /proc/inte_systbl 三个保护节点反查出来的就是它。默认开启。
+inte_ko
+#
+# 其它常见命名，机型不同时按需取消注释：
+#tencent_ace
+#ace_anti_cheat
+#tace
+#
+# 自己确认名字的办法：
 #   adb shell su -c 'lsmod' > before.txt
 #   # 开游戏进一局
 #   adb shell su -c 'lsmod' > after.txt
 #   diff before.txt after.txt
 #
-# 或者直接找 ko：
-#   adb shell su -c 'find /vendor/lib/modules /odm/lib/modules /my_product/lib/modules -name "*.ko" 2>/dev/null | grep -iE "ace|tencent|tace"'
-#
-# ---- 常见候选，核实后再取消注释 ----
-#tencent_ace
-#ace_anti_cheat
-#tace
+# 或直接找 ko：
+#   adb shell su -c 'find /vendor/lib/modules /odm/lib/modules /my_product/lib/modules -name "*.ko" 2>/dev/null | grep -iE "ace|tencent|tace|inte"'

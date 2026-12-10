@@ -1,6 +1,6 @@
 id=ace_ko_blocker
 name=ACE KO Blocker
-version=v1.2
-versionCode=3
+version=1.0
+versionCode=4
 author=Vxcore
-description=刷入即生效，无需重启。自动识别并 rmmod 腾讯 ACE 内核模块，常驻守护防止重新 insmod。只卸载、不删文件、不改分区，重启全还原。
+description=刷入即自动 rmmod ACE 内核模块（内置 inte_ko），守护防止重新 insmod，并自动清理旧残留。不删系统文件、不改分区、重启全还原。
