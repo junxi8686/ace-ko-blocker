@@ -10,11 +10,32 @@ Magisk / KernelSU / APatch 模块。**刷入即生效，不用重启手机。**
 
 ---
 
-## v1.1 更新
+## v1.2 更新（修掉真正的原因）
 
-- **修复刷入失败**：去掉 `SKIPUNZIP=1` 和手动 `unzip`，改由安装器自己解压全部文件；不再调用 `set_perm` 系列，改用原始 `chmod`
-- **刷入立即生效**：`customize.sh` 末尾直接执行 `apply_now.sh`，不用等重启
-- **自动识别**：`modules.list` 为空时自动扫 `/proc/modules`，把名字带 `ace` / `tace` / `tencent` 的模块写进清单
+**v1.1 刷入报 `missing module.prop / missing service.sh ...` 的根因：**
+
+```sh
+MODPATH=${0%/*}      # ← 这一行把安装器传进来的 $MODPATH 覆盖掉了
+```
+
+KernelSU / Magisk 是 **export MODPATH 之后 `source` customize.sh**，这个上下文里 `$0` 不是 customize.sh 的路径（是 ksud 的路径），`${0%/*}` 会算出 `/data/adb` 之类的错误值，于是自检全部 missing、安装 abort。
+
+改成：
+
+```sh
+if [ -z "$MODPATH" ]; then
+  MODPATH=${0%/*}
+fi
+```
+
+另外加了 `ui_print` 兜底、安装时打印 `MODPATH` 便于诊断。
+
+### v1.1 已有的改动（保留）
+
+- 去掉 `SKIPUNZIP=1` 和手动 `unzip`，改由安装器解压全部文件
+- 不再调用 `set_perm` 系列，改用原始 `chmod`
+- `customize.sh` 末尾直接执行 `apply_now.sh`，**刷入即生效，不用重启**
+- `modules.list` 为空时自动扫 `/proc/modules` 识别 `ace` / `tace` / `tencent`
 - 去掉 `META-INF`，减少安装器兼容问题
 
 ---

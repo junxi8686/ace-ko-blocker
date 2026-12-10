@@ -1,14 +1,23 @@
 #!/system/bin/sh
-# v1.1 极简安装脚本：不设 SKIPUNZIP、不调 unzip、不依赖 set_perm 系列函数。
-# 安装器已经把整个 zip 解压到 $MODPATH，这里只修权限、自检、并立即生效。
-MODPATH=${0%/*}
+# v1.2
+# ⚠️ 关键：不要覆盖安装器传进来的 $MODPATH。
+# KernelSU / Magisk 都是 export MODPATH 之后 source 本文件，
+# 这个上下文里 $0 不是本脚本的路径，${0%/*} 会算到 /data/adb 之类，导致自检全部 missing。
+
+if [ -z "$MODPATH" ]; then
+  MODPATH=${0%/*}
+fi
+
+# 安装器会提供 ui_print；手动执行时兜个底，避免 "ui_print: not found"
+type ui_print >/dev/null 2>&1 || ui_print() { echo "$1"; }
 
 ui_print "*******************************"
-ui_print " ACE KO Blocker v1.1"
+ui_print " ACE KO Blocker v1.2"
 ui_print " by Vxcore"
 ui_print "*******************************"
+ui_print "- MODPATH: $MODPATH"
 
-# ---- 修权限（用最原始的 chmod，任何环境都有） ----
+# ---- 修权限（原始 chmod，任何环境都有） ----
 for f in post-fs-data.sh service.sh guard.sh uninstall.sh apply_now.sh; do
   [ -f "$MODPATH/$f" ] && chmod 0755 "$MODPATH/$f" 2>/dev/null
 done
