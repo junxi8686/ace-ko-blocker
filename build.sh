@@ -2,14 +2,19 @@
 set -e
 cd "$(dirname "$0")"
 python3 - <<'PY'
-import zipfile, os
-out = "../ace-ko-blocker-v1.0.zip"
+import zipfile, os, stat
+out = "../ace-ko-blocker-v1.1.zip"
 keep = ["module.prop", "customize.sh", "post-fs-data.sh", "service.sh", "guard.sh",
-        "modules.list", "force", "dryrun", "uninstall.sh",
-        "META-INF/com/google/android/update-binary", "META-INF/com/google/android/updater-script"]
+        "apply_now.sh", "modules.list", "force", "dryrun", "uninstall.sh", "README.md"]
 with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
     for f in keep:
-        if os.path.exists(f):
-            z.write(f)
+        if not os.path.exists(f):
+            raise SystemExit("missing: " + f)
+        st = os.stat(f)
+        zi = zipfile.ZipInfo(f, date_time=(2026, 12, 10, 20, 0, 0))
+        zi.external_attr = (st.st_mode & 0xFFFF) << 16
+        zi.compress_type = zipfile.ZIP_DEFLATED
+        with open(f, "rb") as fh:
+            z.writestr(zi, fh.read())
 print("built", out)
 PY

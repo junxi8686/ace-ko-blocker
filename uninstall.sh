@@ -1,6 +1,5 @@
 #!/system/bin/sh
 # 移除时杀掉守护；内核模块重启后自己回来
-# 杀掉守护并清掉 PID 文件
 PIDFILE=/data/local/tmp/ace_ko.pid
 if [ -f "$PIDFILE" ]; then
   P=$(cat "$PIDFILE" 2>/dev/null)

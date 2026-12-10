@@ -4,11 +4,13 @@ MODDIR=${0%/*}
 LOG=/data/local/tmp/ace_ko.log
 PIDFILE=/data/local/tmp/ace_ko.pid
 
+mkdir -p /data/local/tmp 2>/dev/null
+
 # 清单空 / 全是注释 -> 什么都不做
-grep -qvE '^[[:space:]]*(#|$)' "$MODDIR/modules.list" 2>/dev/null || {
-  echo "$(date) modules.list 为空，不动手" >> "$LOG"
+if ! grep -qvE '^[[:space:]]*(#|$)' "$MODDIR/modules.list" 2>/dev/null; then
+  echo "$(date) modules.list empty, skip" >> "$LOG"
   exit 0
-}
+fi
 
 i=0
 while [ "$(getprop sys.boot_completed)" != "1" ] && [ "$i" -lt 300 ]; do
@@ -20,7 +22,7 @@ done
 if [ -f "$PIDFILE" ]; then
   OLD=$(cat "$PIDFILE" 2>/dev/null)
   if [ -n "$OLD" ] && kill -0 "$OLD" 2>/dev/null; then
-    echo "$(date) 守护已在运行 pid=$OLD" >> "$LOG"
+    echo "$(date) guard already running pid=$OLD" >> "$LOG"
     exit 0
   fi
 fi
@@ -30,4 +32,5 @@ if command -v setsid >/dev/null 2>&1; then
 else
   sh "$MODDIR/guard.sh" >/dev/null 2>&1 &
 fi
-echo "$(date) 守护已拉起" >> "$LOG"
+echo "$(date) guard started by service.sh" >> "$LOG"
+exit 0

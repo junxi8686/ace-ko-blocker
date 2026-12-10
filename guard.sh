@@ -60,7 +60,7 @@ while true; do
     if [ "$DRY" = "1" ]; then
       echo "$(date) [dryrun] 当前:$CUR" >> "$LOG"
     elif [ -n "$CUR" ]; then
-      echo "$(date) 仍在（未卸掉/被占用）:$CUR" >> "$LOG"
+      echo "$(date) 未能卸载:$CUR（ref=0 说明 rmmod 被拒，ref>0 说明被占用）" >> "$LOG"
     else
       echo "$(date) 目标模块均未加载" >> "$LOG"
     fi
