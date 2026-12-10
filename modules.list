@@ -1,0 +1,15 @@
+# 每行一个内核模块名（不带 .ko）。留空 / 只留注释 = 模块不干任何事。
+#
+# 怎么确认名字：
+#   adb shell su -c 'lsmod' > before.txt
+#   # 开游戏进一局
+#   adb shell su -c 'lsmod' > after.txt
+#   diff before.txt after.txt
+#
+# 或者直接找 ko：
+#   adb shell su -c 'find /vendor/lib/modules /odm/lib/modules /my_product/lib/modules -name "*.ko" 2>/dev/null | grep -iE "ace|tencent|tace"'
+#
+# ---- 常见候选，核实后再取消注释 ----
+#tencent_ace
+#ace_anti_cheat
+#tace

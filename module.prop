@@ -1,0 +1,6 @@
+id=ace_ko_blocker
+name=ACE KO Blocker
+version=v1.0
+versionCode=1
+author=YG
+description=开机自动 rmmod 掉腾讯 ACE 的内核模块，并常驻守护防止被重新 insmod。只卸载、不删任何文件、不改系统分区，重启即全还原。清单空着时完全不动手。
