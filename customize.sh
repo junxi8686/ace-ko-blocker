@@ -18,7 +18,7 @@ ui_print "*******************************"
 ui_print "- MODPATH: $MODPATH"
 
 # ---- 自动清理旧版本残留文件（不在当前文件清单里的一律删掉） ----
-KEEP=" module.prop customize.sh post-fs-data.sh service.sh guard.sh apply_now.sh modules.list force dryrun uninstall.sh README.md "
+KEEP=" module.prop customize.sh post-fs-data.sh service.sh do_once.sh apply_now.sh modules.list force dryrun uninstall.sh README.md "
 for f in $(ls -A "$MODPATH" 2>/dev/null); do
   case "$KEEP" in
     *" $f "*)
@@ -31,7 +31,7 @@ for f in $(ls -A "$MODPATH" 2>/dev/null); do
 done
 
 # ---- 修权限 ----
-for f in post-fs-data.sh service.sh guard.sh uninstall.sh apply_now.sh; do
+for f in post-fs-data.sh service.sh do_once.sh uninstall.sh apply_now.sh; do
   [ -f "$MODPATH/$f" ] && chmod 0755 "$MODPATH/$f" 2>/dev/null
 done
 for f in module.prop modules.list dryrun force README.md; do
@@ -41,7 +41,7 @@ chmod 0755 "$MODPATH" 2>/dev/null
 
 # ---- 自检 ----
 MISS=0
-for f in module.prop service.sh guard.sh modules.list dryrun force apply_now.sh; do
+for f in module.prop service.sh do_once.sh modules.list dryrun force apply_now.sh; do
   if [ -f "$MODPATH/$f" ]; then
     ui_print "- ok $f"
   else
